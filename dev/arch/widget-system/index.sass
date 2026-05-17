@@ -1,0 +1,41 @@
+// ─────────────────────────────────────────────
+// WIDGET SYSTEM — миксины и функции
+// Подключение из проекта: @use './widget-system' as *
+// ─────────────────────────────────────────────
+
+@use 'sass:math'
+
+$-widget-base: 20
+
+@function fs($px)
+  @return calc(var(--font-size) * #{math.div($px, $-widget-base)})
+
+// ─── БРЕЙКПОИНТЫ ─────────────────────────────
+//
+//  =w250     → 1300×250  баннер,  база 20
+//  =wmob     → 375×600   мобилка, база 25
+//  =wsmall   → 300×300   баннер,  база 20 (добавь в CONFIGS если нужен)
+
+=w250
+  $-widget-base: 20 !global
+  @media (min-width: 576px) and (max-height: 250px)
+    @content
+  $-widget-base: 20 !global
+
+=wmob
+  $-widget-base: 25 !global
+  @media (max-width: 575.98px)
+    @content
+  $-widget-base: 20 !global
+
+=wsmall
+  $-widget-base: 20 !global
+  @media (max-width: 350px) and (max-height: 350px)
+    @content
+  $-widget-base: 20 !global
+
+=wall
+  +wmob
+    @content
+  +w250
+    @content

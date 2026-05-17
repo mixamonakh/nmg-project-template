@@ -1,0 +1,16 @@
+/*
+Шаблон файла шрифтов.
+Здесь держать только @font-face.
+Обычные стили компонентов и раскладки здесь не писать.
+
+Пример:
+
+@font-face {
+	font-family: 'ProjectFont';
+	src: url('ProjectFont.woff2') format('woff2'),
+		url('ProjectFont.woff') format('woff');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+*/

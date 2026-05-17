@@ -1,0 +1,18 @@
+@use 'breakpoints' as *
+
+=bp($name)
+  @if map-has-key($breakpoints, $name)
+    @media (max-width: map-get($breakpoints, $name))
+      @content
+
+=l
+  +bp('l')
+    @content
+
+=m
+  +bp('m')
+    @content
+
+=sm
+  +bp('sm')
+    @content

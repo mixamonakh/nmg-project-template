@@ -1,0 +1,78 @@
+@use './index' as *
+
+.example-card
+  width: v(400)
+  padding: v(32)
+  margin: v(80) auto
+  border-radius: v(24)
+  background: #f5f5f5
+
+  +l
+    width: v(360)
+    padding: v(28)
+
+  +m
+    width: calc(100% - #{v(32)})
+    padding: v(24)
+    margin-top: v(48)
+    margin-bottom: v(48)
+
+  +sm
+    width: calc(100% - #{v(24)})
+    padding: v(16)
+    border-radius: v(16)
+
+.example-card__title
+  margin: 0 0 v(16)
+  font-size: v(32)
+  line-height: v(40)
+
+  +m
+    font-size: v(24)
+    line-height: v(32)
+
+  +sm
+    font-size: v(20)
+    line-height: v(28)
+
+.example-card__text
+  margin: 0
+  font-size: v(16)
+  line-height: v(24)
+
+  +sm
+    font-size: v(14)
+    line-height: v(20)
+
+.example-card__actions
+  display: flex
+  gap: v(12)
+  margin-top: v(32)
+
+  +sm
+    flex-direction: column
+    gap: v(8)
+    margin-top: v(24)
+
+.example-card__button
+  min-height: v(48)
+  padding: 0 v(24)
+  border: 0
+  border-radius: v(12)
+  background: #111
+  color: #fff
+  font: inherit
+
+  +sm
+    width: 100%
+    min-height: v(44)
+
+.example-card__badge
+  transform: translateY(v(-12))
+  padding: v(4) v(8)
+  border-radius: v(100)
+  background: #fff
+  color: #111
+
+  +sm
+    transform: translateY(v(-8))

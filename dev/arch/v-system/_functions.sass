@@ -1,0 +1,18 @@
+@use 'sass:math'
+
+@function v($n)
+  @if $n < 0
+    @return var(---#{math.abs($n)})
+
+  @return var(--#{$n})
+
+@function strip-unit($value)
+  @if math.is-unitless($value)
+    @return $value
+
+  @return math.div($value, 1px)
+
+@function to-vw($value, $base)
+  $base-number: strip-unit($base)
+
+  @return #{math.div($value, $base-number) * 100}vw

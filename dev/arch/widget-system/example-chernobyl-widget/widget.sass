@@ -1,0 +1,905 @@
+@use '../index' as *
+
+// Variables
+$white: #fff
+$dark: #1E1E1E
+$blue: #00ffea
+$black: #000
+$yellow: #F7EE90
+$yellow-light: #F9F194
+$bege: #F2F0EA
+$overlay-bg: #221E1766
+
+:root
+  --yellow-light: #F7EE90
+  --dark-yellow: #908719
+  --bege: #F2F0EA
+  --widget-grey: #666666
+
+.widget-page
+  width: 100%
+  height: 100%
+  overflow: hidden
+
+  &.modal-open
+    overflow: hidden
+
+  .scrollbar-track::before
+    background: var(--grey) !important
+
+  .scrollbar-track-y
+    width: fs(30) !important
+    &::before
+      opacity: 1 !important
+      transform: unset
+
+  .scrollbar-track-x
+    +wmob
+      height: fs(30)
+      background-color: var(--grey)
+    .scrollbar-thumb
+      background-color: var(--bege) !important
+      height: calc( 100% - fs(4) )
+      top: fs(2)
+      opacity: 1 !important
+      width: fs(125) !important
+      border-radius: fs(4) !important
+
+  .scrollbar-thumb::before
+    background: var(--bege) !important
+    opacity: 1 !important
+    border-radius: fs(4) !important
+
+  .scrollbar-thumb-y::before
+    transform: unset
+    width: calc( 100% - fs(4) )
+    left: fs(2)
+
+.main
+  width: 100%
+  height: 100%
+
+// Canvas Wrap
+.canvas-wrap
+  position: relative
+  width: 100%
+  height: var(--app-height, 100vh)
+  overflow: hidden
+
+.canvas-scroll-container
+  width: 100%
+  height: 100%
+
+.canvas-content
+  position: relative
+
+  canvas
+    display: block
+
+// Interactive Points
+.interactive-points-wrap
+  position: absolute
+  inset: 0
+  pointer-events: none
+
+// Позиционирование точек
+.interactive-point
+  // ДК «Энергетик»
+  &--1
+    --top: 51.026%
+    --left: 49.8462%
+    +w250
+      --top: 46.3748%
+      --left: 48.4615%
+    +wmob
+      --top: 46.8333%
+      --left: 49.2971%
+  // Четвёртый энергоблок и саркофаг ЧАЭС
+  &--2
+    --top: 22.435%
+    --left: 35.7692%
+    +w250
+      --top: 32.4213%
+      --left: 34.9231%
+    +wmob
+      --top: 21.3333%
+      --left: 35.895%
+  // Колесо обозрения
+  &--3
+    --top: 32.9685%
+    --left: 64.4615%
+    +w250
+      --top: 33.1053%
+      --left: 63.5385%
+    +wmob
+      --top: 29.8333%
+      --left: 60.4499%
+  // Отель «Полесье»
+  &--4
+    --top: 56.2244%
+    --left: 86.1538%
+    +w250
+      --top: 53.3516%
+      --left: 85.3846%
+    +wmob
+      --top: 54.6667%
+      --left: 80.881%
+  // Городская больница Припяти
+  &--5
+    --top: 24.8974%
+    --left: 88.7692%
+    +w250
+      --top: 35.1573%
+      --left: 79.2308%
+    +wmob
+      --top: 19.1667%
+      --left: 85.7545%
+  // Бассейн «Лазурный»
+  &--6
+    --top: 58.0027%
+    --left: 16.8462%
+    +w250
+      --top: 53.6252%
+      --left: 16.4615%
+    +wmob
+      --top: 55%
+      --left: 21.5558%
+
+  // Население
+  &--7
+    --top: 83.5841%
+    --left: 22.6667%
+    +w250
+      --top: 82.2161%
+      --left: 21.5385%
+    +wmob
+      --top: 82.3333%
+      --left: 21.5558%
+
+  // Зелёные насаждения
+  &--8
+    --top: 72.3666%
+    --left: 73.6154%
+    +w250
+      --top: 72.777%
+      --left: 73.5385%
+    +wmob
+      --top: 71%
+      --left: 73.477%
+
+.interactive-point
+  // ─── токены ───────────────────────────────
+
+  --tri-fill: var(--yellow)
+  --tri-fill-hover: var(--yellow-light)
+  --tri-stroke: var(--grey)
+  --tri-stroke-width: fs(1)
+
+  --glow-color: #F9F19480
+  // ──────────────────────────────────────────
+
+  position: absolute
+  left: var(--left)
+  top: var(--top)
+  width: fs(60)
+  height: fs(52)
+  background: none
+  border: none
+  padding: 0
+  cursor: pointer
+  pointer-events: auto
+  z-index: 10
+  color: var(--grey)
+
+  // SVG треугольник — только первый прямой дочерний svg
+  > svg
+    width: 100%
+    height: 100%
+    position: relative
+    z-index: 1
+
+    polygon
+      fill: var(--tri-fill)
+      stroke: var(--tri-stroke)
+      stroke-width: var(--tri-stroke-width)
+      transition: fill .3s ease
+
+  text
+    font-family: 'JetBrains Mono'
+    font-size: fs(25)
+    font-weight: 700
+    fill: var(--grey)
+
+  // ─── радиальный glow ───────────────────────
+  &::before
+    content: ''
+    position: absolute
+    width: fs(90)
+    height: fs(90)
+    border-radius: 50%
+    left: 50%
+    top: 50%
+    transform: translate(-50%, -50%)
+    background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%)
+    opacity: 0
+    pointer-events: none
+    transition: opacity .3s ease
+    z-index: 2
+
+  &:hover::before
+    opacity: 1
+
+  &:active::before
+    opacity: 0.3
+
+  &:hover > svg polygon
+    fill: var(--tri-fill-hover)
+
+  &:active > svg polygon
+    fill: var(--tri-fill-hover)
+
+  // ─── утилиты ───────────────────────────────
+  &.hidden
+    opacity: 0
+    pointer-events: none
+
+  &.is-active
+    z-index: 200
+
+  +w250
+    width: fs(52)
+
+  +wmob
+    width: fs(70)
+
+// ─────────────────────────────────────────────────────
+// ГЛОБАЛЬНЫЙ ОВЕРЛЕЙ — один на страницу
+// ─────────────────────────────────────────────────────
+
+.modal-overlay
+  position: absolute
+  inset: 0
+  background: $overlay-bg
+  z-index: 100 // ← было 2
+  backdrop-filter: blur(2px)
+  pointer-events: none
+  opacity: 0
+  visibility: hidden
+  transition: opacity .3s, visibility .3s
+
+  &.active
+    pointer-events: auto
+    opacity: 1
+    visibility: visible
+
+// ─────────────────────────────────────────────────────
+// POINT MODAL — живёт внутри .interactive-point
+// position: fixed + координаты через JS (будет уточнено в задаче позиционирования)
+// ─────────────────────────────────────────────────────
+.widget-button
+  background-color: var(--yellow)
+  border: fs(1) solid var(--widget-grey)
+  font-weight: 400
+  font-family: 'Tokeely Brookings'
+  font-size: fs(30)
+  display: flex
+  align-items: center
+  justify-content: center
+  text-transform: uppercase
+  height: fs(66)
+  cursor: pointer
+  transition: .3s all
+  &:hover
+    background-color: var(--yellow-light)
+    border-color: var(--grey)
+  &:active
+    background-color: var(--dark-yellow)
+    border-color: var(--widget-grey)
+  +wmob
+    height: fs(49)
+    font-size: fs(20)
+
+.point-modal
+  position: absolute
+  z-index: 9999
+  pointer-events: none
+  opacity: 0
+  visibility: hidden
+  transition: opacity .3s, visibility .3s
+
+  &.open
+    pointer-events: auto
+    opacity: 1
+    visibility: visible
+
+  &-content
+    display: flex
+    align-items: start
+    gap: fs(4)
+    cursor: default
+    +wmob
+      gap: fs(2)
+      flex-direction: row-reverse
+
+  &-block
+    display: flex
+    flex-direction: column
+    width: fs(436)
+    gap: fs(2)
+    +wmob
+      width: fs(302)
+
+  &-title
+    background-color: var(--grey)
+    border: fs(1) solid var(--yellow)
+    font-size: fs(22)
+    font-weight: 700
+    padding: fs(30) fs(20)
+    display: flex
+    align-items: center
+    justify-content: center
+    text-align: center
+    +wmob
+      font-size: fs(17)
+      height: fs(68)
+      padding: fs(12)
+
+  &-close
+    background-color: var(--grey)
+    border: fs(1) solid var(--yellow)
+    display: flex
+    align-items: center
+    justify-content: center
+    width: fs(50)
+    height: fs(50)
+    padding: fs(10)
+    cursor: pointer
+    transition: .3s all
+    +wmob
+      width: fs(36)
+      height: fs(36)
+      padding: fs(6)
+    svg
+      rect
+        fill: var(--yellow)
+    &:hover
+      border-color: var(--white)
+      svg
+        rect
+          fill: var(--white)
+    &:active
+      border-color: var(--dark-yellow)
+      svg
+        rect
+          fill: var(--dark-yellow)
+
+// позиционирование модалок в поинтах
+.interactive-point
+  // ДК «Энергетик»
+  &--1
+    .point-modal
+      top: 0
+      left: calc( 100% + fs(8) )
+      +w250
+        top: calc( fs(38) * -1 )
+        left: calc( 100% + fs(4) )
+      +wmob
+        top: calc( 100% + fs(12) )
+        left: 0%
+        transform: translateX(calc( fs(150) * -1 ))
+
+  // Четвёртый энергоблок и саркофаг ЧАЭС
+  &--2
+    .point-modal
+      top: 0
+      left: calc( 100% + fs(8) )
+      +w250
+        top: calc( fs(17) * -1 )
+        left: calc( 100% + fs(8) )
+      +wmob
+        top: calc( 100% + fs(12) )
+        left: 0
+        transform: translateX(calc( fs(36) * -1 ))
+
+  // Колесо обозрения
+  &--3
+    .point-modal
+      top: 0
+      right: calc( 100% + fs(8) )
+      +w250
+        top: calc( fs(22) * -1 )
+        right: calc( 100% + fs(8) )
+      +wmob
+        top: calc( 100% + fs(12) )
+        right: 0
+
+  // Отель «Полесье»
+  &--4
+    .point-modal
+      top: 0
+      right: calc( 100% + fs(8) )
+      +w250
+        top: calc( fs(84) * -1 )
+        right: calc( 100% + fs(8) )
+      +wmob
+        top: calc( 100% + fs(12) )
+        right: 0
+        transform: translateX(fs(128))
+
+  // Городская больница Припяти
+  &--5
+    .point-modal
+      top: 0
+      right: calc( 100% + fs(8) )
+      +w250
+        top: calc( fs(37) * -1 )
+        right: calc( 100% + fs(8) )
+      +wmob
+        top: calc( 100% + fs(12) )
+        right: 0
+        transform: translateX(fs(76))
+
+  // Бассейн «Лазурный»
+  &--6
+    .point-modal
+      top: 0
+      left: calc( 100% + fs(8) )
+      +w250
+        top: calc( fs(91) * -1 )
+        left: calc( 100% + fs(8) )
+      +wmob
+        top: calc( 100% + fs(12) )
+        left: 0
+        transform: translateX(calc( fs(203) * -1 ))
+
+  // Население
+  &--7
+    .point-modal
+      bottom: 0
+      left: calc( 100% + fs(8) )
+      +w250
+        bottom: 0
+        left: calc( 100% + fs(8) )
+      +wmob
+        bottom: calc( 100% + fs(12) )
+        left: 0
+        transform: translateX(calc( fs(114) * -1 ))
+
+  // Зелёные насаждения
+  &--8
+    .point-modal
+      top: 0
+      right: calc( 100% + fs(8) )
+      +w250
+        top: calc( fs(36) * -1 )
+        right: calc( 100% + fs(8) )
+      +wmob
+        bottom: calc( 100% + fs(12) )
+        right: 0
+        top: unset
+        transform: translateX(calc( fs(120) * -1 ))
+
+// ─────────────────────────────────────────────────────
+// DETAIL MODAL
+// ─────────────────────────────────────────────────────
+
+.detail-modal
+  position: fixed
+  inset: 0
+  z-index: 9999
+  pointer-events: none
+  opacity: 0
+  visibility: hidden
+  transition: opacity .3s, visibility .3s
+  overflow: hidden
+
+  &.open
+    pointer-events: auto
+    opacity: 1
+    visibility: visible
+
+  &-wrap
+    width: 100%
+    height: 100%
+
+  &-inner
+    display: flex
+    height: 100%
+    & > *
+      width: 50%
+      +w250
+        width: unset
+      +wmob
+        width: 100%
+    +wmob
+      flex-direction: column
+
+  &-left
+    display: flex
+    flex-direction: column
+    justify-content: space-between
+    flex-shrink: 0
+    +w250
+      width: fs(317)
+
+  &-inner
+    +w250
+      padding-top: fs(6)
+      padding-left: fs(6)
+    +wmob
+      padding-top: fs(6)
+      padding-left: fs(6)
+      padding-right: fs(6)
+      padding-bottom: fs(6)
+      gap: fs(6)
+
+  &-right
+    background-color: var(--grey)
+    position: relative
+    border-left: fs(1) solid var(--widget-grey)
+    border-top: fs(1) solid var(--widget-grey)
+    &::before
+      content: ''
+      position: absolute
+      left: 0
+      right: 0
+      bottom: 0
+      z-index: 2
+      height: fs(44)
+      background: linear-gradient(to bottom, rgba(34, 34, 34, 0) 0%, rgba(34, 34, 34, 1) 100%)
+    +wmob
+      height: calc( 100% - fs(123) )
+
+      .detail-modal-scroll
+        height: 100%
+        &::before
+          display: none
+
+  &-title
+    background-color: var(--grey)
+    border: fs(1) solid var(--widget-grey)
+    font-size: fs(40)
+    height: fs(150)
+    padding: fs(20)
+    text-transform: uppercase
+    line-height: 120%
+    display: flex
+    align-items: center
+    justify-content: center
+    text-align: center
+    font-family: 'Tokeely Brookings', sans-serif
+    +w250
+      font-size: fs(22)
+      height: fs(126)
+      padding: fs(10)
+    +wmob
+      font-size: fs(20)
+      height: fs(68)
+      border-color: var(--yellow)
+      margin-bottom: 0
+
+  &-back
+    margin: 0 fs(20) fs(20) fs(20)
+    +w250
+      margin: fs(10) fs(10) fs(6) 0
+
+    +wmob
+      width: 100%
+      margin: 0
+
+  &-scroll
+    position: relative
+    background-color: var(--grey)
+    &::before
+      content: ''
+      position: absolute
+      right: fs(30)
+      top: 0
+      bottom: 0
+      width: fs(1)
+      height: 100%
+      background-color: var(--widget-grey)
+    .scroll-content
+      height: 100%
+    .scrollbar-track-y
+      background-color: var(--grey) !important
+      opacity: 1 !important
+      +wmob
+        width: fs(8) !important
+        top: fs(12)
+        right: fs(12) !important
+        height: calc( 100% - fs(12) )
+        bottom: fs(12)
+
+      &::before
+        background-color: var(--grey) !important
+        opacity: 1 !important
+        +wmob
+          width: fs(2) !important
+
+  &-content
+    padding: fs(20) fs(30)
+    background-color: #fff
+    background-color: var(--grey)
+    position: relative
+    height: 100vh
+    margin-right: fs(30)
+    p
+      font-size: fs(22)
+      line-height: 120%
+      font-weight: 700
+      &:last-child
+        padding-bottom: fs(40)
+      +wmob
+        font-size: fs(17)
+    +w250
+      margin-right: fs(36)
+    +wmob
+      margin-right: 0
+      height: unset
+
+    +wall
+      padding: fs(12)
+      padding-right: fs(24)
+
+.detail-modal-back--banner
+  display: flex
+  +wmob
+    display: none
+
+.detail-modal-back--mob
+  display: none
+  +wmob
+    display: flex
+
+.widget-page
+  .scrollbar-track-x
+    +wmob
+      z-index: 9998 !important
+
+// 1 экран
+.start-block
+  position: fixed
+  z-index: 9999
+  inset: 0
+  width: 100%
+  height: 100%
+
+  &-title
+    display: inline-block
+    margin-left: fs(16)
+    +w250
+      margin-left: 0
+    +wmob
+      margin-left: 0
+    p
+      font-size: fs(90)
+      font-family: 'Tokeely Brookings'
+      text-transform: uppercase
+      color: var(--white)
+      text-shadow: calc( fs(16) * -1 ) calc( fs(10) * -1 ) 0 #000
+      line-height: 80%
+      margin-bottom: 0
+      +w250
+        font-size: fs(63)
+        margin-bottom: fs(26)
+        text-shadow: fs(8) fs(8) 0 #000
+      +wmob
+        font-size: fs(70)
+        margin-bottom: 0
+        text-align: center
+        text-shadow: fs(8) calc( fs(6) * -1 ) 0 #000
+
+  &-subtitle
+    padding: fs(20)
+    background-color: var(--grey)
+    border: fs(1) solid var(--widget-grey)
+    +w250
+      padding: fs(12)
+      position: absolute
+      bottom: fs(6)
+      right: calc( fs(12) * -1 )
+      width: max-content
+      transform: translateX(100%)
+      height: fs(102)
+    +wmob
+      height: unset
+      padding: fs(24) fs(10)
+    p
+      font-family: 'Tokeely Brookings'
+      font-size: fs(30)
+      text-transform: uppercase
+      font-weight: 400
+      margin-bottom: 0
+      line-height: 120%
+      +w250
+        line-height: 85%
+      +wmob
+        font-size: fs(20)
+        line-height: 85%
+        text-align: center
+
+  &-text
+    padding: fs(60) fs(30)
+    background-color: var(--grey)
+    border: fs(1) solid var(--widget-grey)
+    height: 100%
+    +w250
+      padding: fs(12)
+    +wmob
+      padding: fs(12)
+
+    p
+      font-family: 'JetBrains Mono'
+      font-size: fs(22)
+      font-weight: 700
+      line-height: 120%
+      +wmob
+        font-size: fs(17)
+
+  &-btn
+    width: 100%
+    flex-shrink: 0
+    +w250
+      height: fs(102)
+
+  &-overlay
+    position: absolute
+    width: 100%
+    inset: 0
+    background: #221E1780
+    z-index: -1
+
+.start-block
+  &-wrapper
+    display: flex
+    width: 100%
+    height: 100%
+    +wmob
+      flex-direction: column
+
+  &-left
+    width: 50%
+    display: flex
+    flex-direction: column
+    justify-content: end
+    padding: fs(20)
+    position: relative
+    gap: fs(20)
+    +w250
+      gap: unset
+      justify-content: space-between
+      width: auto
+      padding: fs(6)
+      padding-right: fs(10)
+    +wmob
+      padding: fs(6)
+      gap: fs(12)
+      margin-top: auto
+
+  &-right
+    width: 50%
+    position: relative
+    +w250
+      width: 100%
+      padding: fs(6)
+    +wmob
+      display: none
+
+  &-left, &-right
+    +wmob
+      width: 100%
+
+  // // по умолчанию анимированные блоки скрыты
+  // [data-start-block]
+  //   display: none
+
+  // // оверлей в левом блоке виден
+  // [data-start-block="left-overlay"]
+  //   inset: unset
+  //   left: 0
+  //   top: 0
+  //   bottom: 0
+  //   width: 100%
+  // // // кнопка видна
+  // [data-start-block="start-btn"]
+  //   display: flex
+
+  // // заголовок виден всегда
+  // [data-start-block="title-mob"]
+  //   display: block
+
+  // // --- Сайт ---
+  // [data-start-block="subtitle-left-mob"]
+  //   display: block
+
+  // --- Баннер ---
+  [data-start-block="subtitle-left-mob"]
+    +w250
+      z-index: -1
+
+  // --- Мобилка ---
+  [data-start-block="text-left-mob"]
+    display: none
+    +wmob
+      display: block
+
+  [data-start-block="right-overlay"]
+    +w250
+      display: block
+
+.br-wmob
+  +wmob
+    display: none
+
+// Подсказки
+.how-play
+  display: none
+  position: fixed
+  inset: 0
+  width: 100%
+  z-index: 3
+  height: 100%
+  justify-content: center
+  pointer-events: none
+  &-item
+    width: fs(302)
+    height: fs(102)
+    display: flex
+    gap: fs(14)
+    align-items: center
+    padding: fs(6)
+    padding-right: fs(12)
+    background-color: var(--yellow)
+    border: fs(1) solid var(--widget-grey)
+    position: absolute
+    &:nth-child(1)
+      bottom: fs(20)
+      left: fs(20)
+      +wmob
+        top: fs(6)
+        bottom: unset
+        left: unset
+    &:nth-child(2)
+      top: fs(20)
+      right: fs(20)
+      +wmob
+        bottom: fs(6)
+        right: unset
+        top: unset
+        svg
+          transform: rotate(-90deg)
+    +wmob
+      width: fs(274)
+      height: fs(74)
+      gap: fs(12)
+
+    &-icon
+      background-color: var(--grey)
+      display: flex
+      align-items: center
+      justify-content: center
+      flex-shrink: 0
+      width: fs(70)
+      height: 100%
+      svg
+        width: fs(30)
+        path
+          fill: var(--white)
+    &-text
+      font-size: fs(22)
+      font-weight: 700
+      line-height: 120%
+      font-family: 'JetBrains Mono'
+      margin-bottom: 0
+      color: var(--grey)
+      &--desk
+        display: block
+        +wmob
+          display: none
+      &--mob
+        display: none
+        +wmob
+          display: block
+      +wmob
+        font-size: fs(17)

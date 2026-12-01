@@ -1,4 +1,4 @@
-@use './index' as *
+@use '../../arch' as *
 
 .example-card
   width: v(400)
@@ -22,7 +22,7 @@
     padding: v(16)
     border-radius: v(16)
 
-.example-card__title
+.example-card-title
   margin: 0 0 v(16)
   font-size: v(32)
   line-height: v(40)
@@ -35,7 +35,7 @@
     font-size: v(20)
     line-height: v(28)
 
-.example-card__text
+.example-card-text
   margin: 0
   font-size: v(16)
   line-height: v(24)
@@ -44,7 +44,7 @@
     font-size: v(14)
     line-height: v(20)
 
-.example-card__actions
+.example-card-actions
   display: flex
   gap: v(12)
   margin-top: v(32)
@@ -54,7 +54,7 @@
     gap: v(8)
     margin-top: v(24)
 
-.example-card__button
+.example-card-button
   min-height: v(48)
   padding: 0 v(24)
   border: 0
@@ -67,7 +67,7 @@
     width: 100%
     min-height: v(44)
 
-.example-card__badge
+.example-card-badge
   transform: translateY(v(-12))
   padding: v(4) v(8)
   border-radius: v(100)

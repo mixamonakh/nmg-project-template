@@ -1,8 +1,9 @@
+@use 'sass:map'
 @use 'breakpoints' as *
 
 =bp($name)
-  @if map-has-key($breakpoints, $name)
-    @media (max-width: map-get($breakpoints, $name))
+  @if map.has-key($breakpoints, $name)
+    @media (max-width: map.get($breakpoints, $name))
       @content
 
 =l
